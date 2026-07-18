@@ -31,12 +31,6 @@
     </fragment>
 
     <fragment
-        android:id="@+id/Ancient"
-        android:name="com.iot.lux.ui.Ancient.AncientFragment"
-        android:label="Статус пристрою"
-        tools:layout="@layout/fragment_ancient"/>
-
-    <fragment
         android:id="@+id/chat"
         android:name="com.iot.lux.ui.chat.ChatFragment"
         android:label="Chat"

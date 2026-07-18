@@ -23,11 +23,6 @@
             android:title="@string/nav_ws2812_control" />
 
         <item
-            android:id="@+id/Ancient"
-            android:icon="@drawable/broadcast_on_home_24px"
-            android:title="Status"/>
-
-        <item
             android:id="@+id/chat"
             android:icon="@drawable/chat_24px"
             android:title="Chat"/>
