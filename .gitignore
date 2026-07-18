@@ -13,3 +13,10 @@
 .externalNativeBuild
 .cxx
 local.properties
+*.log
+# JVM crash logs
+hs_err_pid*.log
+
+# IDE logs
+*.hprof
+replay_pid*.log
