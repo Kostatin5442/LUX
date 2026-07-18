@@ -1,0 +1,18 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_add_effect"
+        android:title="Додати ефект" />
+    <item
+        android:id="@+id/menu_discover_lamps"
+        android:title="Пошук ламп в мережі" />
+    <item
+        android:id="@+id/menu_add_network"
+        android:title="Налаштувати Wi‑Fi" />
+    <item
+        android:id="@+id/menu_pair"
+        android:title="Створити пару з лампою" />
+
+    <item android:id="@+id/menu_gallery" android:title="Галерея ефектів" />
+
+
+</menu>

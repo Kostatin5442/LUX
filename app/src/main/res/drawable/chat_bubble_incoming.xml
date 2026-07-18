@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Неонове світіння (зовнішній градієнт) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#00000000"/>
+            <stroke
+                android:width="8dp"
+                android:color="#204FC3FF"/> <!-- Блакитне світіння -->
+            <corners android:radius="20dp"/>
+            <padding android:bottom="4dp"/>
+        </shape>
+    </item>
+
+    <!-- Основна бульбашка з хвилястими краями -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#152B4A"
+                android:endColor="#214273"
+                android:angle="135"/>
+            <corners
+                android:topLeftRadius="24dp"
+                android:topRightRadius="24dp"
+                android:bottomLeftRadius="8dp"
+                android:bottomRightRadius="24dp"/>
+            <padding android:bottom="2dp"/>
+        </shape>
+    </item>
+
+    <!-- Піксельний акцент (ліва сторона) -->
+    <item android:left="16dp" android:top="12dp" android:height="4dp" android:width="4dp">
+        <shape android:shape="oval">
+            <solid android:color="#4FC3F7"/>
+        </shape>
+    </item>
+    <item android:left="22dp" android:top="12dp" android:height="4dp" android:width="4dp">
+        <shape android:shape="oval">
+            <solid android:color="#4FC3F7"/>
+        </shape>
+    </item>
+    <item android:left="28dp" android:top="12dp" android:height="4dp" android:width="4dp">
+        <shape android:shape="oval">
+            <solid android:color="#4FC3F7"/>
+        </shape>
+    </item>
+
+</layer-list>

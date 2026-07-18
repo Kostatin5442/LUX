@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/elump_logo">
+
+    <!-- Заголовок -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="32dp"
+        android:text="Оберіть ефект"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white" />
+
+    <!-- Carousel (RecyclerView з горизонтальною прокруткою) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCarousel"
+        android:layout_width="343dp"
+        android:layout_height="550dp"
+        android:layout_gravity="center"
+        android:clipToPadding="false"
+        android:paddingHorizontal="60dp" />
+
+    <!-- Кнопка закриття -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabClose"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="24dp"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        app:tint="@android:color/white"
+        app:backgroundTint="?attr/colorError" />
+
+</FrameLayout>

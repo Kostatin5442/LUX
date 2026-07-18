@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- =================== Статус пристрою =================== -->
+        <TextView
+            android:text="Статус ESP32"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/textCurrentIp"
+            android:text="IP: ---"
+            android:textSize="16sp"
+            android:layout_marginBottom="4dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/textWifiMode"
+            android:text="Режим: ---"
+            android:textSize="16sp"
+            android:layout_marginBottom="20dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <!-- =================== Налаштування Wi-Fi =================== -->
+        <TextView
+            android:text="Wi-Fi Налаштування"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/btnAddWifiNetwork"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="➕ Додати / Змінити мережу" />
+
+        <TextView
+            android:text="Збережені мережі:"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <ListView
+            android:id="@+id/listSavedWifi"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:dividerHeight="1dp" />
+
+        <!-- =================== Налаштування імені пристрою (mDNS) =================== -->
+        <TextView
+            android:text="📌 Ім'я пристрою (mDNS)"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <EditText
+            android:id="@+id/editDeviceName"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Наприклад: lux-lamp-01"
+            android:inputType="textNoSuggestions" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <Switch
+                android:id="@+id/switchProtectName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:checked="true"
+                android:text="Захист від зміни" />
+
+            <Button
+                android:id="@+id/btnSyncHostname"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:text="🔄"
+                android:textSize="14sp"
+                android:paddingHorizontal="12dp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnApplyDeviceName"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="✅ Застосувати ім’я (mDNS)"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/design_default_color_primary"
+            android:textColor="@android:color/white" />
+
+        <TextView
+            android:text="💡 Після зміни: використовуйте http://ім’я.local у будь-якій програмі"
+            android:textSize="13sp"
+            android:textColor="#666"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="20dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <!-- =================== Системні дії =================== -->
+        <TextView
+            android:text="🛠️ Системні інструменти"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/btnResetWifi"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="🧹 Скинути Wi-Fi (ESP32)"
+            android:backgroundTint="#FF9800"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/btnFactoryReset"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="☠️ Factory Reset (ESP32)"
+            android:backgroundTint="@android:color/holo_red_dark"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="8dp" />
+
+        <!-- =================== Інструменти розробника =================== -->
+        <TextView
+            android:text="🔬 Developer Tools"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/btnGetDebugLog"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="📄 Debug Log" />
+
+        <Button
+            android:id="@+id/btnGetSystemInfo"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="ℹ️ Системна інформація"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/btnPingDevice"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="📡 Ping пристрою"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+</ScrollView>

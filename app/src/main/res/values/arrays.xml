@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="wifi_modes">
+        <item>Клієнт (STA)</item>
+        <item>Точка доступу (AP)</item>
+        <item>STA + AP</item>
+    </string-array>
+
+
+    <string-array name="date_formats">
+        <item>dd.MM.yyyy</item>
+        <item>MM/dd/yyyy</item>
+        <item>yyyy-MM-dd</item>
+        <item>EEEE, dd MMM</item>
+        <item>dd MMMM yyyy</item>
+    </string-array>
+
+    <string-array name="display_orders">
+        <item>Час → Дата</item>
+        <item>Дата → Час</item>
+        <item>Тільки час</item>
+        <item>Тільки дата</item>
+        <item>Чергування (кожні 10 сек)</item>
+    </string-array>
+
+</resources>

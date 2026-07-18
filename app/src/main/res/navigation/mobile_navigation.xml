@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.iot.lux.ui.home.HomeFragment"
+        android:label="@string/menu_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/nav_gallery"
+        android:name="com.iot.lux.ui.gallery.GalleryFragment"
+        android:label="@string/menu_gallery"
+        tools:layout="@layout/fragment_gallery" />
+
+    <fragment
+        android:id="@+id/nav_slideshow"
+        android:name="com.iot.lux.ui.slideshow.SlideshowFragment"
+        android:label="@string/menu_slideshow"
+        tools:layout="@layout/fragment_slideshow" />
+
+    <fragment
+        android:id="@+id/controlFragment"
+        android:name="com.iot.lux.ui.control.ControlFragment"
+        android:label="Контроль"
+        tools:layout="@layout/fragment_control">
+    </fragment>
+
+    <fragment
+        android:id="@+id/Ancient"
+        android:name="com.iot.lux.ui.Ancient.AncientFragment"
+        android:label="Статус пристрою"
+        tools:layout="@layout/fragment_ancient"/>
+
+    <fragment
+        android:id="@+id/chat"
+        android:name="com.iot.lux.ui.chat.ChatFragment"
+        android:label="Chat"
+        tools:layout="@layout/fragment_chat">
+    </fragment>
+
+
+
+    <fragment
+        android:id="@+id/lampDiscoveryFragment"
+        android:name="com.iot.lux.ui.discovery.LampDiscoveryFragment"
+        android:label="Пошук ламп"
+        tools:layout="@layout/fragment_lamp_discovery">
+    </fragment>
+
+
+
+    <fragment
+        android:id="@+id/gallery"
+        android:name="com.iot.lux.ui.gallery.GalleryFragment"
+        android:label="Галерея"
+        tools:layout="@layout/fragment_gallery">
+    </fragment>
+
+    <!-- ✅ НОВИЙ ФРАГМЕНТ -->
+    <fragment
+        android:id="@+id/nav_clock"
+        android:name="com.iot.lux.ui.clock.ClockSettingsFragment"
+        android:label="⏰ Годинник"
+        tools:layout="@layout/fragment_clock_settings" />
+</navigation>

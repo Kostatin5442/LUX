@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Заголовок -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⏰ Налаштування годинника"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Прев'ю матриці 16×16 -->
+        <GridLayout
+            android:id="@+id/matrixPreview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:columnCount="16"
+            android:rowCount="16"
+            android:background="#000000"
+            android:padding="4dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Синхронізація -->
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbAutoSync"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Синхронізувати час з інтернету при підключенні"
+            android:checked="true" />
+
+        <!-- Формат часу -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Формат часу"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp" />
+
+        <RadioGroup
+            android:id="@+id/rgTimeFormat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rb24h"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="24-годинний"
+                android:checked="true" />
+
+            <com.google.android.material.radiobutton.MaterialRadioButton
+                android:id="@+id/rb12h"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="12-годинний (AM/PM)"
+                android:layout_marginStart="16dp" />
+        </RadioGroup>
+
+        <!-- Формат дати -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Формат дати"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp" />
+
+        <Spinner
+            android:id="@+id/spDateFormat"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:entries="@array/date_formats" />
+
+        <!-- Порядок відображення -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Порядок відображення"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp" />
+
+        <Spinner
+            android:id="@+id/spDisplayOrder"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:entries="@array/display_orders" />
+
+        <!-- Кольори -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Кольори"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Час:" />
+
+            <View
+                android:id="@+id/colorPreviewTime"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="#00FF00"
+                android:layout_marginStart="8dp" />
+
+            <Button
+                android:id="@+id/btnPickTimeColor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Обрати"
+                android:layout_marginStart="8dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Дата:"
+                android:layout_marginStart="16dp" />
+
+            <View
+                android:id="@+id/colorPreviewDate"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="#FFFF00"
+                android:layout_marginStart="8dp" />
+
+            <Button
+                android:id="@+id/btnPickDateColor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Обрати"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbSameColor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Використовувати один колір для часу та дати"
+            android:checked="false" />
+
+        <!-- Анімація -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Анімація"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Швидкість прокрутки:" />
+
+            <SeekBar
+                android:id="@+id/seekAnimationSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100"
+                android:progress="50" />
+
+            <TextView
+                android:id="@+id/tvSpeedValue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Середня"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Рамка -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Рамка"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ширина:" />
+
+            <SeekBar
+                android:id="@+id/seekBorderWidth"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="3"
+                android:progress="1" />
+
+            <TextView
+                android:id="@+id/tvBorderWidthValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1px"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbAnimatedBorder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Анімована рамка (пульсація)"
+            android:checked="true" />
+
+        <!-- Кнопка збереження -->
+        <Button
+            android:id="@+id/btnSaveClock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="✅ Зберегти налаштування"
+            android:layout_marginTop="32dp"
+            android:backgroundTint="#4CAF50"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+</ScrollView>
