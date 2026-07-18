@@ -5,11 +5,15 @@ import java.net.URL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import android.util.Log // 👈 додай цей імпорт для логів
+import com.iot.lux.model.CurrentDevice
 
 class GiveURL_WS2812B {
     companion object {
         // ⚠️ IP тепер НЕ const, а var — щоб можна було змінювати під час роботи
         var CURRENT_IP = "192.168.31.27" // за замовчуванням — STA
+
+        val CURRENT_HOST: String
+            get() = CurrentDevice.host
 
         // Нові ендпоінти для лампи eAntNet
         const val WIFI_STATUS = "/get_wifi_status"
