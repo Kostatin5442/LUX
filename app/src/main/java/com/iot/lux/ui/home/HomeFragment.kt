@@ -78,7 +78,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         // ✅ MaterialAutoCompleteTextView замість Spinner
         spinnerIpList = view.findViewById(R.id.spinnerIpList)
-        btnAddIp = view.findViewById(R.id.btnAddIp)
         btnConnect = view.findViewById(R.id.btnConnect)
         statusIndicator = view.findViewById(R.id.statusIndicator)
         tvStatusText = view.findViewById(R.id.tvStatusText)
@@ -86,8 +85,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         // ✅ Адаптер для AutoCompleteTextView
         adapter = ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, ipList)
         spinnerIpList.setAdapter(adapter)
-
-        btnAddIp.setOnClickListener { showAddIpDialog() }
 
         btnConnect.setOnClickListener {
             val dialog = IpCarouselDialog()
@@ -232,7 +229,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                         true
                     }
                     R.id.menu_add_network -> {
-                        findNavController().navigate(R.id.Ancient)
                         true
                     }
                     R.id.menu_pair -> {
@@ -267,35 +263,6 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private fun saveIpList() {
         val prefs = requireContext().getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
         prefs.edit().putStringSet("saved_ips", ipList.toSet()).apply()
-    }
-
-    private fun showAddIpDialog() {
-        val builder = AlertDialog.Builder(requireContext())
-        builder.setTitle("Додати нову IP")
-        val input = EditText(requireContext())
-        input.hint = "192.168.1.XX або ledpanel.local"
-        builder.setView(input)
-        builder.setPositiveButton("Додати") { dialog, _ ->
-            val newIp = input.text.toString().trim()
-            if (isValidTarget(newIp)) {
-                if (!ipList.contains(newIp)) {
-                    ipList.add(0, newIp)
-                    // ✅ Перестворюємо адаптер замість notifyDataSetChanged()
-                    adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, ipList)
-                    adapter?.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                    spinnerIpList.setAdapter(adapter)
-                    spinnerIpList.setSelection(0)
-                    saveIpList()
-                } else {
-                    Toast.makeText(requireContext(), "Цей IP вже є у списку", Toast.LENGTH_SHORT).show()
-                }
-            } else {
-                Toast.makeText(requireContext(), "Невірний формат IP", Toast.LENGTH_SHORT).show()
-            }
-            dialog.dismiss()
-        }
-        builder.setNegativeButton("Скасувати") { dialog, _ -> dialog.cancel() }
-        builder.show()
     }
 
     private fun attemptConnect() {

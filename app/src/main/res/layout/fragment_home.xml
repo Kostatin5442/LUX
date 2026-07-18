@@ -57,12 +57,6 @@
                                 android:inputType="none"
                                 tools:ignore="LabelFor" />
                         </com.google.android.material.textfield.TextInputLayout>
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnAddIp"
-                            android:layout_width="56dp"
-                            android:layout_height="56dp"
-                            style="@style/Widget.Material3.Button.TonalButton" />
                     </LinearLayout>
 
                     <!-- Кнопка підключення (Filled — головна дія) -->
