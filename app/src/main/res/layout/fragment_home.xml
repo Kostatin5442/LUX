@@ -62,11 +62,6 @@
                             android:id="@+id/btnAddIp"
                             android:layout_width="56dp"
                             android:layout_height="56dp"
-                            app:icon="@android:drawable/ic_input_add"
-                            app:iconGravity="textStart"
-                            app:iconPadding="0dp"
-                            app:cornerRadius="16dp"
-                            android:contentDescription="Додати IP"
                             style="@style/Widget.Material3.Button.TonalButton" />
                     </LinearLayout>
 
