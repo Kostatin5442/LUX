@@ -20,3 +20,30 @@ hs_err_pid*.log
 # IDE logs
 *.hprof
 replay_pid*.log
+# JVM crash logs
+hs_err_pid*.log
+
+# IDE
+.idea/
+*.iml
+
+# Build
+/build/
+/app/build/
+
+# Local configuration
+local.properties
+
+# Gradleі
+.gradle/
+
+# Native builds
+.externalNativeBuild/
+.cxx/
+
+# macOS
+.DS_Store
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log
